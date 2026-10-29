@@ -1,0 +1,12 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>도서 수정 페이지</h1>
+  <form action="{% url 'books:update' book.pk %}" method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">제출</button>
+  </form>
+  <hr>
+  <a href="{% url 'books:detail' book.pk %}" class="btn btn-secondary btn-sm">BACK</a>
+{% endblock content %}
